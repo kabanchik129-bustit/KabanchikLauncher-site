@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kabanchik Launcher — Лучший Minecraft лаунчер</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Onest:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#ff2d78;--pink-l:#ff6fa8;--pink-d:#c4004f;--glow:rgba(255,45,120,.35);--sub:rgba(255,45,120,.08);--bg:#080608;--bg2:#0f0a0d;--card:#110810;--card2:#1a0e15;--bdr:rgba(255,45,120,.18);--tx:#f0e0e8;--txm:#9a7b88;--txf:#5a3d47}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:'Onest',sans-serif;overflow-x:hidden;cursor:none}
+.cursor{position:fixed;width:12px;height:12px;background:var(--pink);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .15s,height .15s;mix-blend-mode:screen}
+.cursor-ring{position:fixed;width:36px;height:36px;border:1.5px solid var(--pink);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);opacity:.5;transition:width .3s,height .3s}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");background-size:200px;pointer-events:none;z-index:9997;opacity:.4}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--pink-d);border-radius:2px}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 60px;height:70px;background:rgba(8,6,8,.88);backdrop-filter:blur(20px);border-bottom:1px solid var(--bdr)}
+.nav-logo{font-family:'Unbounded',sans-serif;font-weight:900;font-size:18px;display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--tx);letter-spacing:-.5px}
+.nav-logo span{color:var(--pink)}
+.nav-pig{width:32px;height:32px;background:var(--pink);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 0 16px var(--glow);flex-shrink:0}
+.nav-links{display:flex;gap:36px;list-style:none}
+.nav-links a{color:var(--txm);text-decoration:none;font-size:14px;font-weight:500;letter-spacing:.3px;transition:color .2s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:1px;background:var(--pink);transform:scaleX(0);transition:transform .2s;transform-origin:left}
+.nav-links a:hover{color:var(--tx)}.nav-links a:hover::after{transform:scaleX(1)}
+.nav-dl{background:var(--pink);color:#fff;font-family:'Unbounded',sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:10px 22px;border-radius:6px;text-decoration:none;transition:all .2s;box-shadow:0 0 20px var(--glow)}
+.nav-dl:hover{background:var(--pink-l);transform:translateY(-1px)}
+.nav-login-btn{background:transparent;color:var(--txm);border:1px solid var(--bdr);font-family:'Onest',sans-serif;font-size:13px;padding:8px 18px;border-radius:6px;cursor:none;transition:all .2s}
+.nav-login-btn:hover{border-color:var(--pink);color:var(--pink);background:var(--sub)}
+/* TICKER */
+.ticker-wrap{overflow:hidden;border-top:1px solid var(--bdr);border-bottom:1px solid var(--bdr);background:rgba(255,45,120,.04);padding:12px 0;margin-top:70px}
+.ticker-content{display:flex;gap:80px;white-space:nowrap;animation:ticker 30s linear infinite;width:max-content}
+.ticker-item{font-size:12px;color:var(--txm);display:flex;align-items:center;gap:10px;letter-spacing:.3px}
+.ticker-item strong{color:var(--pink)}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;padding:120px 40px 80px;overflow:hidden}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(var(--bdr) 1px,transparent 1px),linear-gradient(90deg,var(--bdr) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse 80% 60% at 50% 50%,black 0%,transparent 100%);opacity:.4}
+.hero-orb{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none}
+.orb1{width:600px;height:400px;background:radial-gradient(ellipse,rgba(255,45,120,.25) 0%,transparent 70%);top:10%;left:50%;transform:translateX(-50%);animation:pulse 6s ease-in-out infinite}
+.orb2{width:300px;height:300px;background:radial-gradient(ellipse,rgba(255,45,120,.12) 0%,transparent 70%);bottom:20%;right:10%;animation:pulse 8s ease-in-out infinite reverse}
+@keyframes pulse{0%,100%{opacity:.8;transform:scale(1) translateX(-50%)}50%{opacity:1;transform:scale(1.12) translateX(-50%)}}
+.hero-badge{display:inline-flex;align-items:center;gap:7px;background:rgba(255,45,120,.1);border:1px solid rgba(255,45,120,.3);border-radius:100px;padding:6px 16px;font-size:12px;color:var(--pink-l);letter-spacing:.5px;margin-bottom:28px;position:relative;z-index:2;animation:fadeUp .8s ease both}
+.badge-dot{width:6px;height:6px;border-radius:50%;background:var(--pink);animation:blink 2s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.hero h1{font-family:'Unbounded',sans-serif;font-size:clamp(42px,7vw,96px);font-weight:900;line-height:.95;letter-spacing:-3px;position:relative;z-index:2;animation:fadeUp .9s ease both .1s}
+.hero h1 em{font-style:normal;color:var(--pink);display:block;text-shadow:0 0 60px var(--glow)}
+.hero-sub{font-size:18px;color:var(--txm);max-width:520px;line-height:1.65;margin:28px auto 44px;font-weight:300;position:relative;z-index:2;animation:fadeUp .9s ease both .2s}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;position:relative;z-index:2;animation:fadeUp .9s ease both .3s}
+.btn-primary{display:inline-flex;align-items:center;gap:10px;background:var(--pink);color:#fff;text-decoration:none;font-family:'Unbounded',sans-serif;font-size:12px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;padding:16px 32px;border-radius:8px;transition:all .2s;box-shadow:0 0 30px var(--glow),0 4px 20px rgba(0,0,0,.4);border:none;cursor:none}
+.btn-primary:hover{background:var(--pink-l);transform:translateY(-2px)}
+.btn-ghost{display:inline-flex;align-items:center;gap:10px;background:transparent;color:var(--tx);text-decoration:none;font-family:'Unbounded',sans-serif;font-size:12px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;padding:16px 32px;border-radius:8px;border:1px solid var(--bdr);transition:all .2s;cursor:none}
+.btn-ghost:hover{border-color:var(--pink);color:var(--pink);background:var(--sub)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.hero-stats{display:flex;gap:60px;margin-top:80px;position:relative;z-index:2;animation:fadeUp .9s ease both .4s;border-top:1px solid var(--bdr);padding-top:40px;flex-wrap:wrap;justify-content:center}
+.hero-stat-val{font-family:'Unbounded',sans-serif;font-size:32px;font-weight:900;color:var(--pink);letter-spacing:-1px}
+.hero-stat-lbl{font-size:12px;color:var(--txm);margin-top:4px;letter-spacing:.5px}
+/* SECTION */
+section{padding:100px 60px;max-width:1200px;margin:0 auto}
+.section-tag{font-family:'Unbounded',sans-serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--pink);margin-bottom:16px}
+.section-title{font-family:'Unbounded',sans-serif;font-size:clamp(28px,4vw,52px);font-weight:900;letter-spacing:-1.5px;line-height:1.05;margin-bottom:16px}
+.section-sub{font-size:16px;color:var(--txm);max-width:540px;line-height:1.7;font-weight:300;margin-bottom:56px}
+/* DOWNLOAD */
+#download{max-width:100%;padding:100px 60px;background:var(--bg2);border-top:1px solid var(--bdr);border-bottom:1px solid var(--bdr);position:relative;overflow:hidden}
+#download::before{content:'';position:absolute;top:-200px;left:50%;width:800px;height:500px;background:radial-gradient(ellipse,rgba(255,45,120,.1) 0%,transparent 70%);transform:translateX(-50%);pointer-events:none}
+.download-inner{max-width:1200px;margin:0 auto;display:flex;gap:60px;align-items:flex-start;flex-wrap:wrap}
+.download-left{flex:1;min-width:280px}
+.download-right{flex:1;min-width:300px;display:flex;flex-direction:column;gap:14px}
+.version-card{background:var(--card);border:1px solid var(--bdr);border-radius:12px;padding:20px 24px;display:flex;align-items:center;gap:18px;transition:all .2s;text-decoration:none;color:var(--tx);cursor:none}
+.version-card:hover{border-color:var(--pink);background:var(--card2);transform:translateX(4px)}
+.version-card.featured{border-color:var(--pink);background:rgba(255,45,120,.07);box-shadow:0 0 30px rgba(255,45,120,.1)}
+.vc-icon{width:48px;height:48px;background:var(--pink);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;box-shadow:0 0 20px var(--glow)}
+.vc-icon.ghost{background:var(--card2);border:1px solid var(--bdr);box-shadow:none}
+.vc-name{font-weight:700;font-size:15px}.vc-meta{font-size:12px;color:var(--txm);margin-top:3px}
+.vc-tag{margin-left:auto;background:var(--pink);color:#fff;font-size:10px;font-family:'Unbounded',sans-serif;font-weight:700;letter-spacing:.8px;padding:4px 10px;border-radius:4px}
+.vc-tag.ghost{background:transparent;color:var(--txm);border:1px solid var(--bdr)}
+/* FEATURES */
+.features-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.feat-card{background:var(--card);border:1px solid var(--bdr);border-radius:14px;padding:28px;transition:all .3s;position:relative;overflow:hidden}
+.feat-card::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 40% at 50% 0%,rgba(255,45,120,.07) 0%,transparent 100%);opacity:0;transition:opacity .3s}
+.feat-card:hover{border-color:rgba(255,45,120,.4);transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,.4)}
+.feat-card:hover::before{opacity:1}
+.feat-icon{width:50px;height:50px;background:rgba(255,45,120,.12);border:1px solid rgba(255,45,120,.2);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:20px}
+.feat-title{font-family:'Unbounded',sans-serif;font-size:14px;font-weight:700;letter-spacing:-.3px;margin-bottom:10px}
+.feat-desc{font-size:13px;color:var(--txm);line-height:1.65}
+/* NEWS */
+#news{background:var(--bg2);max-width:100%;border-top:1px solid var(--bdr)}
+.news-inner{max-width:1200px;margin:0 auto}
+.news-grid{display:grid;grid-template-columns:2fr 1fr;gap:20px}
+@media(max-width:768px){.news-grid{grid-template-columns:1fr}}
+.news-card{background:var(--card);border:1px solid var(--bdr);border-radius:14px;overflow:hidden;transition:all .25s;cursor:none}
+.news-card:hover{border-color:rgba(255,45,120,.4);transform:translateY(-3px);box-shadow:0 16px 40px rgba(0,0,0,.5)}
+.news-img{width:100%;aspect-ratio:16/7;display:flex;align-items:center;justify-content:center;font-size:60px;position:relative;overflow:hidden;background:linear-gradient(135deg,#1a0010 0%,#2d0020 40%,#1a0518 100%)}
+.news-img-side{aspect-ratio:16/9;font-size:40px;background:linear-gradient(135deg,#0d0010 0%,#200018 100%)}
+.news-img::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 80% at 50% 50%,rgba(255,45,120,.08) 0%,transparent 70%)}
+.news-img span{position:relative;z-index:2}
+.news-body{padding:22px 24px}
+.news-tag{display:inline-block;background:rgba(255,45,120,.12);color:var(--pink-l);font-size:10px;letter-spacing:.8px;text-transform:uppercase;padding:3px 10px;border-radius:4px;margin-bottom:12px;font-weight:600}
+.news-title{font-family:'Unbounded',sans-serif;font-size:16px;font-weight:700;letter-spacing:-.3px;line-height:1.3;margin-bottom:10px}
+.news-title.sm{font-size:13px}
+.news-excerpt{font-size:13px;color:var(--txm);line-height:1.6}
+.news-meta{display:flex;align-items:center;gap:12px;margin-top:16px;font-size:11px;color:var(--txf)}
+.news-meta-dot{width:3px;height:3px;border-radius:50%;background:var(--txf)}
+.news-side{display:flex;flex-direction:column;gap:14px}
+/* CHANGELOG */
+.changelog-list{display:flex;flex-direction:column;border:1px solid var(--bdr);border-radius:14px;overflow:hidden}
+.cl-item{display:flex;border-bottom:1px solid var(--bdr);transition:background .2s}
+.cl-item:last-child{border-bottom:none}
+.cl-item:hover{background:rgba(255,45,120,.04)}
+.cl-ver{width:110px;padding:20px 24px;border-right:1px solid var(--bdr);flex-shrink:0;display:flex;flex-direction:column;gap:6px}
+.cl-ver-num{font-family:'Unbounded',sans-serif;font-size:13px;font-weight:700;color:var(--pink)}
+.cl-ver-date{font-size:10px;color:var(--txf)}
+.cl-badge{display:inline-block;font-size:9px;font-family:'Unbounded',sans-serif;letter-spacing:.5px;padding:2px 8px;border-radius:3px;font-weight:700;text-transform:uppercase;width:fit-content}
+.cl-badge.stable{background:rgba(74,222,128,.15);color:#4ade80}
+.cl-badge.beta{background:rgba(251,146,60,.15);color:#fb923c}
+.cl-badge.hotfix{background:rgba(239,68,68,.15);color:#f87171}
+.cl-body{padding:20px 24px;flex:1}
+.cl-changes{list-style:none;display:flex;flex-direction:column;gap:6px}
+.cl-changes li{font-size:13px;color:var(--txm);display:flex;align-items:flex-start;gap:8px;line-height:1.5}
+.cl-changes li::before{content:'';width:4px;height:4px;border-radius:50%;background:var(--pink);margin-top:7px;flex-shrink:0}
+.cl-changes li.add{color:#4ade80}.cl-changes li.add::before{background:#4ade80}
+.cl-changes li.remove{color:#f87171}.cl-changes li.remove::before{background:#f87171}
+/* COMMUNITY */
+.community-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:768px){.community-grid{grid-template-columns:1fr}}
+.comm-card{border-radius:14px;padding:28px;text-align:center;border:1px solid var(--bdr);background:var(--card);text-decoration:none;color:var(--tx);display:flex;flex-direction:column;align-items:center;gap:14px;transition:all .25s;cursor:none}
+.comm-card:hover{transform:translateY(-4px);border-color:rgba(255,45,120,.4);box-shadow:0 16px 40px rgba(0,0,0,.4)}
+.comm-icon{font-size:36px}.comm-name{font-family:'Unbounded',sans-serif;font-size:14px;font-weight:700}
+.comm-desc{font-size:12px;color:var(--txm);line-height:1.5}
+.comm-count{font-size:22px;font-weight:800;color:var(--pink);font-family:'Unbounded',sans-serif}
+/* FAQ */
+.faq-list{display:flex;flex-direction:column;border:1px solid var(--bdr);border-radius:14px;overflow:hidden;max-width:740px;margin:0 auto}
+.faq-item{border-bottom:1px solid var(--bdr)}.faq-item:last-child{border-bottom:none}
+.faq-q{padding:20px 24px;display:flex;justify-content:space-between;align-items:center;cursor:none;transition:background .2s;font-weight:500;font-size:14px;gap:16px}
+.faq-q:hover{background:rgba(255,45,120,.04)}.faq-q.open{color:var(--pink)}
+.faq-arrow{font-size:20px;transition:transform .25s;flex-shrink:0;color:var(--pink)}
+.faq-q.open .faq-arrow{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease,padding .25s;font-size:13px;color:var(--txm);line-height:1.7;padding:0 24px}
+.faq-a.open{max-height:300px;padding:4px 24px 20px}
+/* CTA */
+.cta-section{max-width:100%;background:var(--bg2);border-top:1px solid var(--bdr);padding:100px 60px;text-align:center;position:relative;overflow:hidden}
+.cta-section::before{content:'';position:absolute;bottom:-100px;left:50%;width:700px;height:400px;background:radial-gradient(ellipse,rgba(255,45,120,.15) 0%,transparent 70%);transform:translateX(-50%);pointer-events:none}
+/* FOOTER */
+footer{background:#050305;border-top:1px solid var(--bdr);padding:50px 60px 30px}
+.footer-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:40px;margin-bottom:40px;max-width:1200px;margin-left:auto;margin-right:auto}
+.footer-brand{max-width:260px}
+.footer-brand-logo{font-family:'Unbounded',sans-serif;font-size:16px;font-weight:900;display:flex;align-items:center;gap:10px;margin-bottom:14px;color:var(--tx)}
+.footer-brand p{font-size:13px;color:var(--txm);line-height:1.65}
+.footer-col h4{font-family:'Unbounded',sans-serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--txf);margin-bottom:16px}
+.footer-col a{display:block;font-size:13px;color:var(--txm);text-decoration:none;margin-bottom:10px;transition:color .2s;cursor:none}
+.footer-col a:hover{color:var(--pink)}
+.footer-bottom{border-top:1px solid var(--bdr);padding-top:24px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--txf);max-width:1200px;margin:0 auto;flex-wrap:wrap;gap:12px}
+/* LIVE */
+.live-pill{display:inline-flex;align-items:center;gap:6px;background:rgba(74,222,128,.1);border:1px solid rgba(74,222,128,.25);color:#4ade80;font-size:11px;padding:3px 10px;border-radius:100px;font-weight:500}
+.live-dot{width:5px;height:5px;border-radius:50%;background:#4ade80;animation:blink 1.5s ease infinite}
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+/* DIVIDER */
+.divider{width:100%;height:1px;background:linear-gradient(90deg,transparent,var(--pink),transparent);opacity:.3}
+/* RESPONSIVE */
+@media(max-width:900px){nav{padding:0 24px}.nav-links{display:none}section{padding:70px 24px}#download{padding:70px 24px}footer{padding:40px 24px 24px}.cta-section{padding:70px 24px}}
+/* ─── ADMIN STYLES ─── */
+.atab{background:transparent;border:1px solid transparent;color:var(--txm);font-family:'Onest',sans-serif;font-size:12px;padding:7px 14px;border-radius:6px;cursor:none;transition:all .2s;display:flex;align-items:center;gap:6px}
+.atab:hover{color:var(--tx);background:rgba(255,255,255,.05)}
+.atab.active{background:rgba(255,45,120,.12);color:var(--pink);border-color:rgba(255,45,120,.25)}
+.aside-item{padding:9px 20px;font-size:13px;color:var(--txm);cursor:none;transition:all .15s;border-left:2px solid transparent;display:flex;align-items:center;gap:9px}
+.aside-item:hover{color:var(--tx);background:rgba(255,255,255,.04)}
+.aside-item.active{color:var(--pink);background:rgba(255,45,120,.08);border-left-color:var(--pink);font-weight:600}
+.adash-card{background:var(--card);border:1px solid var(--bdr);border-radius:10px;padding:16px 20px}
+.adash-val{font-family:'Unbounded',sans-serif;font-size:24px;font-weight:900;letter-spacing:-.5px}
+.adash-lbl{font-size:11px;color:var(--txm);margin-top:4px}
+.apanel{background:var(--card);border:1px solid var(--bdr);border-radius:12px;padding:22px 24px}
+.apanel-title{font-family:'Unbounded',sans-serif;font-size:13px;font-weight:700;margin-bottom:14px;letter-spacing:-.2px}
+.alog-item{font-size:12px;color:var(--txm);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05);display:flex;gap:10px}
+.alog-item:last-child{border-bottom:none}
+.afield-label{font-size:11px;color:var(--txm);margin-bottom:6px;letter-spacing:.5px;text-transform:uppercase}
+.ainput{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--bdr);border-radius:7px;padding:10px 13px;color:var(--tx);font-family:'Onest',sans-serif;font-size:13px;outline:none;transition:border .2s;resize:vertical}
+.ainput:focus{border-color:var(--pink)}.ainput option{background:var(--card2)}
+.abtn-primary{background:var(--pink);color:#fff;border:none;border-radius:7px;padding:11px 20px;font-family:'Unbounded',sans-serif;font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;cursor:none;transition:all .2s;box-shadow:0 0 16px var(--glow)}
+.abtn-primary:hover{background:var(--pink-l)}
+.abtn-ghost{background:transparent;color:var(--txm);border:1px solid var(--bdr);border-radius:7px;padding:11px 20px;font-family:'Onest',sans-serif;font-size:13px;cursor:none;transition:all .2s}
+.abtn-ghost:hover{border-color:var(--pink);color:var(--pink)}
+.abtn-sm{background:transparent;color:var(--txm);border:1px solid var(--bdr);border-radius:5px;padding:4px 10px;font-size:11px;cursor:none;transition:all .2s;font-family:inherit}
+.abtn-sm:hover{border-color:var(--pink);color:var(--pink)}
+.abtn-sm.danger:hover{border-color:#f87171;color:#f87171}
+.aver-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:13px}
+.aver-row:last-child{border-bottom:none}
+.aver-tag{font-size:9px;font-family:'Unbounded',sans-serif;letter-spacing:.5px;padding:2px 8px;border-radius:3px;font-weight:700;text-transform:uppercase;flex-shrink:0}
+.aver-tag.stable{background:rgba(74,222,128,.15);color:#4ade80}
+.aver-tag.hotfix{background:rgba(248,113,113,.15);color:#f87171}
+.aver-tag.beta{background:rgba(251,146,60,.15);color:#fb923c}
+.anews-row{background:rgba(255,255,255,.03);border:1px solid var(--bdr);border-radius:8px;padding:12px 14px;transition:border .2s;margin-bottom:8px}
+.anews-row:hover{border-color:rgba(255,45,120,.3)}
+.anews-tag{font-size:10px;color:var(--pink-l);margin-bottom:6px}
+.anews-title{font-size:13px;font-weight:600;line-height:1.4}
+.anews-date{font-size:11px;color:var(--txf);margin-top:4px}
+/* DOWNLOAD MODAL */
+#dl-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:9996;align-items:center;justify-content:center;backdrop-filter:blur(10px)}
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo"><div class="nav-pig">🐗</div>Kabanchik<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#features">Функции</a></li>
+    <li><a href="#download">Скачать</a></li>
+    <li><a href="#news">Новости</a></li>
+    <li><a href="#changelog">Changelog</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#community">Сообщество</a></li>
+  </ul>
+  <div style="display:flex;gap:10px;align-items:center">
+    <button onclick="openLogin()" class="nav-login-btn">🔐 Войти</button>
+    <a href="#download" class="nav-dl" id="nav-dl-btn">⬇ Скачать v2.1</a>
+  </div>
+</nav>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-content" id="ticker-el">
+    <div class="ticker-item"><strong id="tk-ver">v2.1 ВЫШЕЛ</strong> — Поддержка Minecraft 1.21.4 + Fabric 0.18.4</div>
+    <div class="ticker-item">👥 <strong>47 823</strong> активных игроков онлайн</div>
+    <div class="ticker-item">🔥 Новые моды в Modrinth браузере</div>
+    <div class="ticker-item">⚡ Исправлен краш ASM duplicate в Fabric</div>
+    <div class="ticker-item">🐗 <strong>Kabanchik Launcher</strong> — лучший Minecraft лаунчер на русском</div>
+    <div class="ticker-item"><strong id="tk-ver2">v2.1 ВЫШЕЛ</strong> — Поддержка Minecraft 1.21.4 + Fabric 0.18.4</div>
+    <div class="ticker-item">👥 <strong>47 823</strong> активных игроков онлайн</div>
+    <div class="ticker-item">🔥 Новые моды в Modrinth браузере</div>
+    <div class="ticker-item">⚡ Исправлен краш ASM duplicate в Fabric</div>
+    <div class="ticker-item">🐗 <strong>Kabanchik Launcher</strong> — лучший Minecraft лаунчер на русском</div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-orb orb1"></div>
+  <div class="hero-orb orb2"></div>
+  <div class="hero-badge"><div class="badge-dot"></div><span id="hero-badge-txt">Версия 2.1.0 · Только что вышла</span></div>
+  <h1>Играй в Minecraft<br><em>по-новому</em></h1>
+  <p class="hero-sub" id="hero-slogan">Kabanchik Launcher — это мощный, быстрый и красивый лаунчер для Minecraft с поддержкой Fabric, Forge и встроенным браузером модов Modrinth.</p>
+  <div class="hero-btns">
+    <a href="#download" class="btn-primary">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Скачать бесплатно
+    </a>
+    <a href="#features" class="btn-ghost">Посмотреть функции →</a>
+  </div>
+  <div class="hero-stats">
+    <div><div class="hero-stat-val" id="stat-online" data-count="47823">0</div><div class="hero-stat-lbl">Игроков онлайн</div></div>
+    <div><div class="hero-stat-val" id="stat-dl" data-count="215000">0</div><div class="hero-stat-lbl">Загрузок всего</div></div>
+    <div><div class="hero-stat-val" id="stat-happy" data-count="99">0</div><div class="hero-stat-lbl">% довольных</div></div>
+    <div><div class="hero-stat-val" id="stat-years" data-count="2">0</div><div class="hero-stat-lbl">Года разработки</div></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="section-tag">Функции</div>
+  <h2 class="section-title">Всё что нужно<br>настоящему игроку</h2>
+  <p class="section-sub">Kabanchik Launcher создан с заботой о каждой детали — от умного подбора JVM аргументов до встроенного браузера модов.</p>
+  <div class="features-grid">
+    <div class="feat-card reveal"><div class="feat-icon">📦</div><div class="feat-title">Modrinth браузер</div><p class="feat-desc">Находи и устанавливай моды прямо из лаунчера. Поиск по версии, загрузчику и категории. Прогресс скачивания в реальном времени.</p></div>
+    <div class="feat-card reveal"><div class="feat-icon">🎮</div><div class="feat-title">Несколько сборок одновременно</div><p class="feat-desc">Запускай несколько версий Minecraft параллельно. Каждая сборка получает изолированные логи, RAM и JVM настройки.</p></div>
+    <div class="feat-card reveal"><div class="feat-icon">⚡</div><div class="feat-title">Умная оптимизация JVM</div><p class="feat-desc">Автоматический подбор параметров G1GC и ZGC под твоё железо. Анализ системы и рекомендации по RAM.</p></div>
+    <div class="feat-card reveal"><div class="feat-icon">📊</div><div class="feat-title">FPS Профайлер</div><p class="feat-desc">Мониторинг FPS, RAM и CPU в реальном времени. Сохранение статистики сессий и анализ просадок.</p></div>
+    <div class="feat-card reveal"><div class="feat-icon">🛡</div><div class="feat-title">Безопасность модов</div><p class="feat-desc">Автоматическое сканирование JAR файлов на подозрительные классы и вредоносный код перед запуском.</p></div>
+    <div class="feat-card reveal"><div class="feat-icon">💥</div><div class="feat-title">Анализатор крашей</div><p class="feat-desc">Умный парсер crash-report файлов с человекочитаемыми объяснениями и конкретными рекомендациями.</p></div>
+    <div class="feat-card reveal"><div class="feat-icon">🌐</div><div class="feat-title">Менеджер серверов</div><p class="feat-desc">Пинг серверов, статус онлайн, избранное и быстрое подключение прямо из лаунчера.</p></div>
+    <div class="feat-card reveal"><div class="feat-icon">☕</div><div class="feat-title">Авто-поиск Java</div><p class="feat-desc">Умный поиск установленных JDK по всем стандартным путям. Выбор оптимальной версии для каждой версии MC.</p></div>
+    <div class="feat-card reveal"><div class="feat-icon">🔮</div><div class="feat-title">Fabric & Forge</div><p class="feat-desc">Полная поддержка Fabric, Forge и NeoForge. Автоматическая установка загрузчика и исправление конфликтов.</p></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- DOWNLOAD -->
+<div id="download">
+  <div class="download-inner">
+    <div class="download-left">
+      <div class="section-tag">Скачать</div>
+      <h2 class="section-title">Начни играть<br>прямо сейчас</h2>
+      <p class="section-sub" style="margin-bottom:20px">Kabanchik Launcher полностью бесплатен. Поддержка Windows, macOS и Linux.</p>
+      <div class="live-pill" style="font-size:12px;padding:5px 14px">
+        <div class="live-dot"></div>
+        <span id="ver-badge">Последняя версия: v2.1.0 · 3 июня 2025</span>
+      </div>
+      <div id="ver-notes" style="margin-top:18px;font-size:13px;color:var(--txm);line-height:1.7;max-width:360px;display:none"></div>
+    </div>
+    <div class="download-right">
+      <a id="dl-win" href="#" class="version-card featured reveal" onclick="startDownload(event,'windows')">
+        <div class="vc-icon">🪟</div>
+        <div><div class="vc-name">Windows</div><div class="vc-meta" id="dl-win-meta">v2.1.0 · .exe installer · Windows 10/11 x64</div></div>
+        <div class="vc-tag">Скачать</div>
+      </a>
+      <a id="dl-mac" href="#" class="version-card reveal" onclick="startDownload(event,'mac')">
+        <div class="vc-icon ghost">🍎</div>
+        <div><div class="vc-name">macOS</div><div class="vc-meta" id="dl-mac-meta">v2.1.0 · .dmg · Intel & Apple Silicon</div></div>
+        <div style="font-size:11px;color:var(--txf);margin-left:auto">87 MB</div>
+      </a>
+      <a id="dl-linux" href="#" class="version-card reveal" onclick="startDownload(event,'linux')">
+        <div class="vc-icon ghost">🐧</div>
+        <div><div class="vc-name">Linux</div><div class="vc-meta" id="dl-linux-meta">v2.1.0 · .AppImage · Ubuntu, Arch, Debian</div></div>
+        <div style="font-size:11px;color:var(--txf);margin-left:auto">91 MB</div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- DL MODAL -->
+<div id="dl-modal">
+  <div style="background:var(--card2);border:1px solid var(--bdr);border-radius:20px;padding:48px;text-align:center;max-width:420px;width:90%;position:relative">
+    <button onclick="document.getElementById('dl-modal').style.display='none'" style="position:absolute;top:16px;right:16px;background:none;border:none;color:var(--txm);font-size:20px;cursor:none">✕</button>
+    <div style="font-size:56px;margin-bottom:16px" id="dl-os-icon">🪟</div>
+    <div style="font-family:'Unbounded',sans-serif;font-size:18px;font-weight:700;margin-bottom:8px">Загрузка началась!</div>
+    <div style="font-size:13px;color:var(--txm);margin-bottom:28px;line-height:1.6" id="dl-desc"></div>
+    <div style="background:rgba(255,255,255,.06);border-radius:100px;height:6px;overflow:hidden;margin-bottom:8px">
+      <div id="dl-progress" style="height:100%;background:var(--pink);width:0%;transition:width .1s;border-radius:100px;box-shadow:0 0 8px var(--glow)"></div>
+    </div>
+    <div style="font-size:11px;color:var(--txm)" id="dl-pct">0%</div>
+  </div>
+</div>
+
+<!-- NEWS -->
+<div id="news">
+  <section class="news-inner">
+    <div class="section-tag">Новости</div>
+    <h2 class="section-title">Что нового</h2>
+    <p class="section-sub">Следи за обновлениями, патчами и анонсами новых функций лаунчера.</p>
+    <div id="news-public-container">
+      <!-- populated by JS from localStorage -->
+    </div>
+  </section>
+</div>
+
+<!-- CHANGELOG -->
+<section id="changelog">
+  <div class="section-tag">Changelog</div>
+  <h2 class="section-title">История версий</h2>
+  <p class="section-sub">Все изменения, исправления и новые функции по версиям.</p>
+  <div class="changelog-list reveal" id="changelog-list">
+    <!-- populated by JS -->
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- COMMUNITY -->
+<section id="community">
+  <div class="section-tag">Сообщество</div>
+  <h2 class="section-title">Присоединяйся<br>к нам</h2>
+  <p class="section-sub">Тысячи игроков уже используют Kabanchik Launcher. Вступай в сообщество!</p>
+  <div class="community-grid">
+    <a id="link-discord" href="https://discord.gg/kabanchik" target="_blank" class="comm-card reveal">
+      <div class="comm-icon">💬</div><div class="comm-name">Discord</div>
+      <div class="comm-count">12 847</div><div style="font-size:11px;color:var(--txm)">участников</div>
+      <p class="comm-desc">Поддержка, обсуждения, новости. Главная площадка сообщества.</p>
+    </a>
+    <a id="link-tg" href="https://t.me/kabanchiklauncher" target="_blank" class="comm-card reveal">
+      <div class="comm-icon">📱</div><div class="comm-name">Telegram</div>
+      <div class="comm-count">8 234</div><div style="font-size:11px;color:var(--txm)">подписчиков</div>
+      <p class="comm-desc">Новости, обновления и анонсы прямо в мессенджере.</p>
+    </a>
+    <a id="link-github" href="https://github.com/kabanchiklauncher" target="_blank" class="comm-card reveal">
+      <div class="comm-icon">🐙</div><div class="comm-name">GitHub</div>
+      <div class="comm-count">2 156</div><div style="font-size:11px;color:var(--txm)">звёзд</div>
+      <p class="comm-desc">Исходный код, issues и pull requests. Open source навсегда.</p>
+    </a>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="section-tag">FAQ</div>
+  <h2 class="section-title" style="text-align:center">Частые вопросы</h2>
+  <p class="section-sub" style="margin:0 auto 48px;text-align:center">Ответы на самые популярные вопросы об использовании лаунчера.</p>
+  <div class="faq-list">
+    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Kabanchik Launcher бесплатный?<span class="faq-arrow">+</span></div><div class="faq-a">Да, лаунчер полностью бесплатен и будет таким всегда. Никаких скрытых платежей, подписок или премиум-функций.</div></div>
+    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Нужен ли лицензионный аккаунт Minecraft?<span class="faq-arrow">+</span></div><div class="faq-a">Лаунчер поддерживает как лицензионные аккаунты Microsoft, так и офлайн-режим. В офлайн-режиме вы можете играть в одиночную игру и на серверах без проверки лицензии.</div></div>
+    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Почему Minecraft падает при запуске с Fabric?<span class="faq-arrow">+</span></div><div class="faq-a">Наиболее частая причина — конфликт версий ASM библиотек. В версии 2.1.0 мы полностью исправили эту проблему: дедупликация библиотек теперь автоматически оставляет только новейшую версию каждой зависимости.</div></div>
+    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Какую версию Java использовать?<span class="faq-arrow">+</span></div><div class="faq-a">Для Minecraft 1.17+ рекомендуется Java 21 LTS. Лаунчер автоматически найдёт установленную Java на вашей системе. Для версий 1.8–1.16 используется Java 8.</div></div>
+    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Можно ли запустить несколько версий одновременно?<span class="faq-arrow">+</span></div><div class="faq-a">Да! Начиная с версии 2.1.0 поддерживается запуск нескольких инстансов Minecraft одновременно. Каждая сборка работает в изолированном процессе.</div></div>
+    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Как установить мод с Modrinth?<span class="faq-arrow">+</span></div><div class="faq-a">Открой вкладку «Modrinth» в боковой панели лаунчера, найди нужный мод, выбери версию и целевую сборку, нажми «Установить». Мод скачается и автоматически добавится в папку mods.</div></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-section">
+  <h2 style="font-family:'Unbounded',sans-serif;font-size:clamp(28px,4vw,56px);font-weight:900;letter-spacing:-2px;margin-bottom:16px;position:relative;z-index:2">Готов играть<br>лучше?</h2>
+  <p style="font-size:16px;color:var(--txm);margin-bottom:40px;position:relative;z-index:2">Скачай Kabanchik Launcher и почувствуй разницу уже сегодня.</p>
+  <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;position:relative;z-index:2">
+    <a href="#download" class="btn-primary" onclick="startDownload(event,'windows')">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Скачать для Windows
+    </a>
+    <a id="link-discord-cta" href="https://discord.gg/kabanchik" target="_blank" class="btn-ghost">Вступить в Discord →</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-brand-logo"><div class="nav-pig">🐗</div>Kabanchik Launcher</div>
+      <p>Лучший Minecraft лаунчер с открытым исходным кодом. Быстро, красиво, бесплатно.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Лаунчер</h4>
+      <a href="#download">Скачать</a><a href="#changelog">Changelog</a><a href="#features">Функции</a>
+    </div>
+    <div class="footer-col">
+      <h4>Сообщество</h4>
+      <a id="footer-discord" href="https://discord.gg/kabanchik" target="_blank">Discord</a>
+      <a id="footer-tg" href="https://t.me/kabanchiklauncher" target="_blank">Telegram</a>
+      <a id="footer-github" href="https://github.com/kabanchiklauncher" target="_blank">GitHub</a>
+    </div>
+    <div class="footer-col">
+      <h4>Поддержка</h4>
+      <a href="#faq">FAQ</a><a id="footer-discord2" href="https://discord.gg/kabanchik" target="_blank">Репортить баг</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Kabanchik Launcher · Сделано с ❤ для сообщества</span>
+    <span id="footer-ver">v2.1.0 · Open Source · MIT License</span>
+  </div>
+</footer>
+
+<!-- ══════════════════════ LOGIN MODAL ══════════════════════ -->
+<div id="login-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:9996;align-items:center;justify-content:center;backdrop-filter:blur(14px)">
+  <div style="background:var(--card2);border:1px solid var(--bdr);border-radius:20px;padding:48px 44px;width:100%;max-width:400px;position:relative;box-shadow:0 40px 80px rgba(0,0,0,.8)">
+    <button onclick="closeLogin()" style="position:absolute;top:16px;right:18px;background:none;border:none;color:var(--txm);font-size:20px;cursor:none">✕</button>
+    <div style="text-align:center;margin-bottom:32px">
+      <div style="width:52px;height:52px;background:var(--pink);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 14px;box-shadow:0 0 28px var(--glow)">🐗</div>
+      <div style="font-family:'Unbounded',sans-serif;font-size:20px;font-weight:900;letter-spacing:-.5px">Вход в панель</div>
+      <div style="font-size:13px;color:var(--txm);margin-top:6px">Kabanchik Launcher Admin</div>
+    </div>
+    <div id="login-error" style="display:none;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.3);border-radius:8px;padding:10px 14px;font-size:13px;color:#f87171;margin-bottom:18px;text-align:center">❌ Неверный логин или пароль</div>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div>
+        <div style="font-size:11px;color:var(--txm);margin-bottom:6px;letter-spacing:.5px;text-transform:uppercase">Логин</div>
+        <input id="login-user" type="text" placeholder="Введи логин..." autocomplete="off" class="ainput" onkeydown="if(event.key==='Enter')doLogin()">
+      </div>
+      <div>
+        <div style="font-size:11px;color:var(--txm);margin-bottom:6px;letter-spacing:.5px;text-transform:uppercase">Пароль</div>
+        <input id="login-pass" type="password" placeholder="Введи пароль..." class="ainput" onkeydown="if(event.key==='Enter')doLogin()">
+      </div>
+      <button onclick="doLogin()" class="abtn-primary" style="width:100%;padding:14px">Войти →</button>
+    </div>
+    <div style="text-align:center;margin-top:20px;font-size:11px;color:var(--txf)">Только для администраторов проекта</div>
+  </div>
+</div>
+
+<!-- ══════════════════════ ADMIN PANEL ══════════════════════ -->
+<div id="admin-panel" style="display:none;position:fixed;inset:0;z-index:9995;background:var(--bg);flex-direction:column">
+  <!-- Admin top bar -->
+  <div style="height:58px;background:rgba(8,6,8,.95);border-bottom:1px solid var(--bdr);display:flex;align-items:center;padding:0 20px;gap:10px;flex-shrink:0">
+    <div style="font-family:'Unbounded',sans-serif;font-size:13px;font-weight:900;display:flex;align-items:center;gap:8px">
+      <div style="background:var(--pink);width:26px;height:26px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:14px;box-shadow:0 0 12px var(--glow)">🐗</div>
+      Admin
+    </div>
+    <div style="display:flex;gap:3px;margin-left:16px" id="admin-tabs">
+      <button class="atab active" onclick="switchTab('dashboard')">📊 Дашборд</button>
+      <button class="atab" onclick="switchTab('version')">🚀 Версии</button>
+      <button class="atab" onclick="switchTab('news')">📰 Новости</button>
+      <button class="atab" onclick="switchTab('links')">🔗 Ссылки</button>
+      <button class="atab" onclick="switchTab('settings')">⚙️ Настройки</button>
+    </div>
+    <div style="margin-left:auto;display:flex;align-items:center;gap:12px">
+      <div style="font-size:12px;color:var(--txm)">👤 KabanchikAdmin</div>
+      <button onclick="doLogout()" style="background:transparent;border:1px solid var(--bdr);color:var(--txm);border-radius:6px;padding:5px 13px;font-size:12px;cursor:none;font-family:inherit;transition:all .2s" onmouseenter="this.style.color='var(--pink)';this.style.borderColor='var(--pink)'" onmouseleave="this.style.color='var(--txm)';this.style.borderColor='var(--bdr)'">Выйти</button>
+    </div>
+  </div>
+
+  <div style="display:flex;height:calc(100vh - 58px);overflow:hidden">
+    <!-- Sidebar -->
+    <div style="width:210px;border-right:1px solid var(--bdr);background:rgba(0,0,0,.2);padding:16px 0;flex-shrink:0;overflow-y:auto">
+      <div style="padding:0 14px 10px;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--txf)">Навигация</div>
+      <div class="aside-item active" onclick="switchTab('dashboard')">📊 Дашборд</div>
+      <div class="aside-item" onclick="switchTab('version')">🚀 Обновить версию</div>
+      <div class="aside-item" onclick="switchTab('news')">📰 Новости</div>
+      <div class="aside-item" onclick="switchTab('links')">🔗 Ссылки</div>
+      <div class="aside-item" onclick="switchTab('settings')">⚙️ Настройки сайта</div>
+      <div style="margin:16px 14px 8px;height:1px;background:var(--bdr)"></div>
+      <div style="padding:0 14px 10px;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--txf)">Действия</div>
+      <div class="aside-item" onclick="reloadPublicSite()">🔄 Обновить сайт</div>
+    </div>
+
+    <!-- Content -->
+    <div style="flex:1;overflow-y:auto;padding:28px 32px" id="admin-content">
+
+      <!-- DASHBOARD -->
+      <div id="tab-dashboard">
+        <div style="font-family:'Unbounded',sans-serif;font-size:20px;font-weight:900;margin-bottom:4px;letter-spacing:-.5px">Добро пожаловать 🐗</div>
+        <div style="font-size:13px;color:var(--txm);margin-bottom:24px">Kabanchik Launcher — панель управления</div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px">
+          <div class="adash-card"><div class="adash-val" style="color:var(--pink)" id="dash-online">47 823</div><div class="adash-lbl">Игроков онлайн</div></div>
+          <div class="adash-card"><div class="adash-val">215K</div><div class="adash-lbl">Всего загрузок</div></div>
+          <div class="adash-card"><div class="adash-val" style="color:#4ade80" id="dash-ver">v2.1.0</div><div class="adash-lbl">Текущая версия</div></div>
+          <div class="adash-card"><div class="adash-val" id="dash-news-cnt">0</div><div class="adash-lbl">Новостей</div></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
+          <div class="apanel"><div class="apanel-title">📅 Последние изменения</div><div id="dash-log"></div></div>
+          <div class="apanel">
+            <div class="apanel-title">🌐 Статус</div>
+            <div class="alog-item" style="justify-content:space-between"><span>Сайт</span><span style="color:#4ade80">● Online</span></div>
+            <div class="alog-item" style="justify-content:space-between"><span>CDN загрузок</span><span style="color:#4ade80">● Online</span></div>
+            <div class="alog-item" style="justify-content:space-between"><span>Modrinth API</span><span style="color:#4ade80">● Online</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VERSIONS -->
+      <div id="tab-version" style="display:none">
+        <div style="font-family:'Unbounded',sans-serif;font-size:20px;font-weight:900;margin-bottom:4px;letter-spacing:-.5px">🚀 Управление версиями</div>
+        <div style="font-size:13px;color:var(--txm);margin-bottom:24px">Обновляй текущую версию лаунчера — изменения сразу появятся на сайте</div>
+
+        <div class="apanel" style="margin-bottom:18px">
+          <div class="apanel-title">📦 Текущая версия на сайте</div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+            <div class="adash-card"><div class="adash-val" style="font-size:18px;color:var(--pink)" id="cur-ver-disp">v2.1.0</div><div class="adash-lbl">Версия</div></div>
+            <div class="adash-card"><div class="adash-val" style="font-size:14px" id="cur-date-disp">03.06.2025</div><div class="adash-lbl">Дата релиза</div></div>
+            <div class="adash-card"><div class="adash-val" style="font-size:14px;color:#4ade80" id="cur-type-disp">Stable</div><div class="adash-lbl">Тип сборки</div></div>
+          </div>
+        </div>
+
+        <div class="apanel" style="margin-bottom:18px">
+          <div class="apanel-title">✏️ Выпустить новую версию</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px">
+            <div><div class="afield-label">Номер версии</div><input id="inp-ver" class="ainput" placeholder="например: 2.2.0"></div>
+            <div><div class="afield-label">Тип релиза</div><select id="inp-ver-type" class="ainput"><option>Stable</option><option>Beta</option><option>Hotfix</option></select></div>
+            <div><div class="afield-label">Дата релиза</div><input id="inp-ver-date" class="ainput" type="date"></div>
+            <div><div class="afield-label">Слоган / что нового (кратко)</div><input id="inp-ver-slogan" class="ainput" placeholder="Modrinth, мульти-запуск, фикс ASM..."></div>
+          </div>
+          <div style="margin-bottom:14px"><div class="afield-label">Ссылка на скачивание Windows (.exe)</div><input id="inp-dl-win" class="ainput" placeholder="https://github.com/you/releases/download/v2.2.0/setup-win.exe"></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px">
+            <div><div class="afield-label">Ссылка macOS (.dmg)</div><input id="inp-dl-mac" class="ainput" placeholder="https://...mac.dmg"></div>
+            <div><div class="afield-label">Ссылка Linux (.AppImage)</div><input id="inp-dl-linux" class="ainput" placeholder="https://....AppImage"></div>
+          </div>
+          <div style="margin-bottom:16px"><div class="afield-label">Описание релиза (для changelog)</div><textarea id="inp-ver-desc" class="ainput" rows="3" placeholder="— Добавили Modrinth браузер&#10;— Исправили ASM баг&#10;— Поддержка Minecraft 1.21.4"></textarea></div>
+          <div style="display:flex;gap:10px">
+            <button class="abtn-primary" onclick="publishVersion()">🚀 Опубликовать на сайт</button>
+            <button class="abtn-ghost" onclick="adminNotify('Черновик сохранён','ok')">💾 Черновик</button>
+          </div>
+        </div>
+
+        <div class="apanel">
+          <div class="apanel-title">📜 История версий</div>
+          <div id="admin-ver-list"></div>
+        </div>
+      </div>
+
+      <!-- NEWS -->
+      <div id="tab-news" style="display:none">
+        <div style="font-family:'Unbounded',sans-serif;font-size:20px;font-weight:900;margin-bottom:4px;letter-spacing:-.5px">📰 Управление новостями</div>
+        <div style="font-size:13px;color:var(--txm);margin-bottom:24px">Публикуй новости — они сразу появятся на публичном сайте</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
+          <div class="apanel">
+            <div class="apanel-title">✍️ Новая статья</div>
+            <div style="display:flex;flex-direction:column;gap:12px">
+              <div><div class="afield-label">Заголовок</div><input id="news-title" class="ainput" placeholder="Заголовок новости..."></div>
+              <div><div class="afield-label">Категория</div>
+                <select id="news-cat" class="ainput">
+                  <option>🚀 Мажорный релиз</option><option>🔧 Патч</option><option>📦 Функции</option>
+                  <option>🛡 Безопасность</option><option>📖 Туториал</option><option>🎉 Анонс</option>
+                </select>
+              </div>
+              <div><div class="afield-label">Иконка (эмодзи)</div><input id="news-icon" class="ainput" placeholder="🚀" maxlength="4" value="🚀"></div>
+              <div><div class="afield-label">Текст новости</div><textarea id="news-text" class="ainput" rows="5" placeholder="Опиши что изменилось..."></textarea></div>
+              <div><div class="afield-label">Автор</div><input id="news-author" class="ainput" placeholder="Команда разработки" value="Команда разработки"></div>
+              <div style="display:flex;gap:8px">
+                <button class="abtn-primary" onclick="publishNews()">📤 Опубликовать</button>
+                <button class="abtn-ghost" onclick="previewNews()">👁 Превью</button>
+              </div>
+            </div>
+          </div>
+          <div class="apanel">
+            <div class="apanel-title">📋 Опубликованные <span id="news-list-cnt" style="color:var(--txm);font-weight:400;font-family:'Onest',sans-serif"></span></div>
+            <div id="admin-news-list"></div>
+            <div id="news-empty" style="text-align:center;padding:32px 0;color:var(--txm);font-size:13px">Новостей пока нет. Создай первую!</div>
+          </div>
+        </div>
+        <div id="news-preview-wrap" style="display:none;margin-top:18px" class="apanel">
+          <div class="apanel-title">👁 Предпросмотр</div>
+          <div style="margin-top:8px">
+            <div id="pv-tag" class="news-tag"></div>
+            <div id="pv-title" style="font-family:'Unbounded',sans-serif;font-size:18px;font-weight:700;margin-bottom:8px"></div>
+            <div id="pv-text" style="font-size:13px;color:var(--txm);line-height:1.7"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LINKS -->
+      <div id="tab-links" style="display:none">
+        <div style="font-family:'Unbounded',sans-serif;font-size:20px;font-weight:900;margin-bottom:4px;letter-spacing:-.5px">🔗 Ссылки сообщества</div>
+        <div style="font-size:13px;color:var(--txm);margin-bottom:24px">Изменения применяются на сайте сразу после сохранения</div>
+        <div class="apanel" style="margin-bottom:18px">
+          <div class="apanel-title">📌 Социальные сети</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+            <div><div class="afield-label">💬 Discord</div><input id="lnk-discord" class="ainput" value="https://discord.gg/kabanchik"></div>
+            <div><div class="afield-label">📱 Telegram</div><input id="lnk-tg" class="ainput" value="https://t.me/kabanchiklauncher"></div>
+            <div><div class="afield-label">🐙 GitHub</div><input id="lnk-gh" class="ainput" value="https://github.com/kabanchiklauncher"></div>
+            <div><div class="afield-label">▶️ YouTube</div><input id="lnk-yt" class="ainput" value=""></div>
+            <div><div class="afield-label">🤝 VK</div><input id="lnk-vk" class="ainput" value=""></div>
+            <div><div class="afield-label">📧 Email поддержки</div><input id="lnk-email" class="ainput" value="support@kabanchik.ru"></div>
+          </div>
+          <button class="abtn-primary" style="margin-top:16px" onclick="saveLinks()">💾 Сохранить ссылки</button>
+        </div>
+      </div>
+
+      <!-- SETTINGS -->
+      <div id="tab-settings" style="display:none">
+        <div style="font-family:'Unbounded',sans-serif;font-size:20px;font-weight:900;margin-bottom:4px;letter-spacing:-.5px">⚙️ Настройки сайта</div>
+        <div style="font-size:13px;color:var(--txm);margin-bottom:24px">Глобальные параметры</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
+          <div class="apanel">
+            <div class="apanel-title">🌐 Основные</div>
+            <div style="display:flex;flex-direction:column;gap:14px">
+              <div><div class="afield-label">Слоган</div><input id="cfg-slogan" class="ainput" value="Kabanchik Launcher — это мощный, быстрый и красивый лаунчер для Minecraft."></div>
+              <div><div class="afield-label">Статистика: Игроков онлайн</div><input id="cfg-online" class="ainput" type="number" value="47823"></div>
+              <div><div class="afield-label">Статистика: Загрузок</div><input id="cfg-downloads" class="ainput" type="number" value="215000"></div>
+              <button class="abtn-primary" onclick="saveSettings()">💾 Применить</button>
+            </div>
+          </div>
+          <div class="apanel">
+            <div class="apanel-title">🔐 Смена пароля</div>
+            <div style="display:flex;flex-direction:column;gap:14px">
+              <div><div class="afield-label">Текущий логин</div><input class="ainput" value="KabanchikAdmin" readonly style="opacity:.5"></div>
+              <div><div class="afield-label">Новый пароль</div><input id="new-pass1" class="ainput" type="password" placeholder="Новый пароль..."></div>
+              <div><div class="afield-label">Подтверди пароль</div><input id="new-pass2" class="ainput" type="password" placeholder="Повтори пароль..."></div>
+              <button class="abtn-ghost" onclick="changePassword()">🔐 Изменить пароль</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /admin-content -->
+  </div>
+  <div id="admin-notif" style="display:none;position:fixed;bottom:24px;right:24px;background:var(--card2);border:1px solid var(--bdr);border-radius:10px;padding:11px 20px;font-size:13px;z-index:9999;box-shadow:0 8px 30px rgba(0,0,0,.5)"></div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════════
+// ХРАНИЛИЩЕ — всё в localStorage, работает вечно
+// ══════════════════════════════════════════════════
+
+// Значения по умолчанию
+const DEFAULTS = {
+  version:   '2.1.0',
+  verType:   'Stable',
+  verDate:   '03.06.2025',
+  verSlogan: 'Modrinth браузер, мульти-запуск, фикс ASM',
+  verDesc:   '- Встроенный браузер модов Modrinth\n- Поддержка нескольких инстансов одновременно\n- ИСПРАВЛЕН критический баг ASM duplicate\n- Поддержка Minecraft 1.21.4 и Fabric 0.18.4',
+  dlWin:     '',
+  dlMac:     '',
+  dlLinux:   '',
+  news:      JSON.stringify([
+    { id:1, title:'Kabanchik Launcher 2.1 — Modrinth браузер и мульти-запуск', cat:'🚀 Мажорный релиз', icon:'🐗', text:'Это самый большой апдейт за историю лаунчера. Встроенный браузер модов Modrinth, мульти-запуск и исправление ASM бага.', author:'Команда разработки', date:'03.06.2025' },
+    { id:2, title:'Новый сканер модов: защита от вредоносных JAR', cat:'🛡 Безопасность', icon:'🛡', text:'Автоматическое сканирование всех JAR файлов на подозрительный код перед запуском игры.', author:'Команда разработки', date:'25.05.2025' },
+    { id:3, title:'FPS Профайлер 2.0 — теперь с графиками', cat:'📦 Функции', icon:'📊', text:'Мониторинг FPS, RAM и CPU с возможностью экспорта статистики и анализа просадок производительности.', author:'Команда разработки', date:'10.05.2025' },
+  ]),
+  versions:  JSON.stringify([
+    { ver:'2.1.0', type:'Stable', date:'03.06.2025', desc:'Modrinth браузер, мульти-запуск, фикс ASM' },
+    { ver:'2.0.3', type:'Hotfix', date:'18.05.2025', desc:'Фикс APPDATA и Java поиска' },
+    { ver:'2.0.0', type:'Stable', date:'01.04.2025', desc:'Мажорный редизайн на Electron' },
+  ]),
+  links:     JSON.stringify({ discord:'https://discord.gg/kabanchik', tg:'https://t.me/kabanchiklauncher', gh:'https://github.com/kabanchiklauncher', yt:'', vk:'', email:'support@kabanchik.ru' }),
+  slogan:    'Kabanchik Launcher — это мощный, быстрый и красивый лаунчер для Minecraft с поддержкой Fabric, Forge и встроенным браузером модов Modrinth.',
+  online:    '47823',
+  downloads: '215000',
+  adminPass: 'Kaban2025!',
+  changelog: '',
+};
+
+function store(key, val) { localStorage.setItem('kbl_' + key, val); }
+function load(key) { return localStorage.getItem('kbl_' + key) ?? DEFAULTS[key] ?? ''; }
+function loadJSON(key) { try { return JSON.parse(load(key)); } catch { return []; } }
+
+// ══════════════════════════════════════════════════
+// РЕНДЕР ПУБЛИЧНОГО САЙТА — читает из localStorage
+// ══════════════════════════════════════════════════
+function renderPublicSite() {
+  const ver    = load('version');
+  const vdate  = load('verDate');
+  const vtype  = load('verType');
+  const vslogan= load('verSlogan');
+  const links  = loadJSON('links');
+  const news   = loadJSON('news');
+  const vers   = loadJSON('versions');
+
+  // Nav download button
+  document.getElementById('nav-dl-btn').textContent = '⬇ Скачать v' + ver;
+
+  // Hero badge + slogan
+  document.getElementById('hero-badge-txt').textContent = 'Версия ' + ver + ' · ' + vdate;
+  document.getElementById('hero-slogan').textContent = load('slogan') || DEFAULTS.slogan;
+
+  // Stats
+  document.getElementById('stat-online').dataset.count = load('online') || '47823';
+  document.getElementById('stat-dl').dataset.count     = load('downloads') || '215000';
+
+  // Ticker
+  ['tk-ver','tk-ver2'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = 'v' + ver + ' ВЫШЕЛ';
+  });
+
+  // Download section
+  document.getElementById('ver-badge').textContent = 'Последняя версия: v' + ver + ' · ' + vdate;
+  document.getElementById('dl-win-meta').textContent = 'v' + ver + ' · .exe installer · Windows 10/11 x64';
+  document.getElementById('dl-mac-meta').textContent = 'v' + ver + ' · .dmg · Intel & Apple Silicon';
+  document.getElementById('dl-linux-meta').textContent = 'v' + ver + ' · .AppImage · Ubuntu, Arch, Debian';
+
+  // Download URLs
+  const dlWin = load('dlWin');
+  if (dlWin) document.getElementById('dl-win').href = dlWin;
+  const dlMac = load('dlMac');
+  if (dlMac) document.getElementById('dl-mac').href = dlMac;
+  const dlLinux = load('dlLinux');
+  if (dlLinux) document.getElementById('dl-linux').href = dlLinux;
+
+  // Version notes
+  if (vslogan) {
+    const nd = document.getElementById('ver-notes');
+    nd.textContent = '🆕 ' + vslogan;
+    nd.style.display = 'block';
+  }
+
+  // Footer version
+  document.getElementById('footer-ver').textContent = 'v' + ver + ' · Open Source · MIT License';
+
+  // Links — update all link elements
+  const setLink = (id, url) => { if (url && document.getElementById(id)) document.getElementById(id).href = url; };
+  setLink('link-discord', links.discord);
+  setLink('link-tg', links.tg);
+  setLink('link-github', links.gh);
+  setLink('link-discord-cta', links.discord);
+  setLink('footer-discord', links.discord);
+  setLink('footer-tg', links.tg);
+  setLink('footer-github', links.gh);
+  setLink('footer-discord2', links.discord);
+
+  // NEWS — публичный рендер
+  renderPublicNews(news);
+
+  // CHANGELOG
+  renderChangelog(vers);
+}
+
+function renderPublicNews(news) {
+  const el = document.getElementById('news-public-container');
+  if (!news.length) {
+    el.innerHTML = '<div style="text-align:center;padding:40px 0;color:var(--txm);font-size:14px">Новостей пока нет.</div>';
+    return;
+  }
+  const sorted = [...news].reverse(); // новые сверху
+  const main = sorted[0];
+  const sides = sorted.slice(1, 4);
+
+  const mainHTML = `
+    <div class="news-card reveal" style="cursor:default">
+      <div class="news-img"><span>${main.icon || '📰'}</span></div>
+      <div class="news-body">
+        <div class="news-tag">${main.cat}</div>
+        <div class="news-title">${esc(main.title)}</div>
+        <p class="news-excerpt">${esc(main.text)}</p>
+        <div class="news-meta">
+          <span>${main.date || 'Сегодня'}</span>
+          <div class="news-meta-dot"></div>
+          <span>${esc(main.author || 'Команда разработки')}</span>
+        </div>
+      </div>
+    </div>`;
+
+  const sidesHTML = sides.map(n => `
+    <div class="news-card reveal" style="cursor:default">
+      <div class="news-img news-img-side"><span>${n.icon || '📰'}</span></div>
+      <div class="news-body">
+        <div class="news-tag">${n.cat}</div>
+        <div class="news-title sm">${esc(n.title)}</div>
+        <div class="news-meta"><span>${n.date || 'Сегодня'}</span></div>
+      </div>
+    </div>`).join('');
+
+  el.innerHTML = sides.length
+    ? `<div class="news-grid">${mainHTML}<div class="news-side">${sidesHTML}</div></div>`
+    : mainHTML;
+
+  // trigger reveal observer for new elements
+  el.querySelectorAll('.reveal').forEach(e => revealObs.observe(e));
+}
+
+function renderChangelog(vers) {
+  const el = document.getElementById('changelog-list');
+  if (!vers.length) { el.innerHTML = '<div style="padding:20px;color:var(--txm);font-size:13px">История версий пуста.</div>'; return; }
+  el.innerHTML = [...vers].reverse().map(v => {
+    const tc = v.type === 'Stable' ? 'stable' : v.type === 'Hotfix' ? 'hotfix' : 'beta';
+    const lines = (v.desc || '').split('\n').filter(Boolean);
+    return `<div class="cl-item">
+      <div class="cl-ver"><div class="cl-ver-num">v${esc(v.ver)}</div><div class="cl-badge ${tc}">${v.type}</div><div class="cl-ver-date">${esc(v.date)}</div></div>
+      <div class="cl-body"><ul class="cl-changes">${lines.map(l => `<li>${esc(l.replace(/^[-•]\s*/,''))}</li>`).join('')}</ul></div>
+    </div>`;
+  }).join('');
+}
+
+function esc(s) { return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+// ══════════════════════════════════════════════════
+// AUTH
+// ══════════════════════════════════════════════════
+const ADMIN_USER = 'KabanchikAdmin';
+function openLogin() { document.getElementById('login-modal').style.display = 'flex'; setTimeout(() => document.getElementById('login-user').focus(), 80); }
+function closeLogin() { document.getElementById('login-modal').style.display = 'none'; document.getElementById('login-error').style.display = 'none'; document.getElementById('login-user').value = ''; document.getElementById('login-pass').value = ''; }
+
+function doLogin() {
+  const u = document.getElementById('login-user').value.trim();
+  const p = document.getElementById('login-pass').value;
+  if (u === ADMIN_USER && p === load('adminPass')) {
+    closeLogin(); openAdmin();
+  } else {
+    document.getElementById('login-error').style.display = 'block';
+    document.getElementById('login-pass').style.borderColor = '#f87171';
+    setTimeout(() => { document.getElementById('login-pass').style.borderColor = ''; }, 1200);
+  }
+}
+
+function openAdmin() {
+  document.getElementById('admin-panel').style.display = 'flex';
+  loadAdminData();
+  switchTab('dashboard');
+}
+function doLogout() { document.getElementById('admin-panel').style.display = 'none'; }
+
+// ══════════════════════════════════════════════════
+// ADMIN — загрузка данных в форму
+// ══════════════════════════════════════════════════
+function loadAdminData() {
+  const links = loadJSON('links');
+  const vers  = loadJSON('versions');
+  const news  = loadJSON('news');
+
+  // Version tab
+  const ver = load('version');
+  document.getElementById('cur-ver-disp').textContent = 'v' + ver;
+  document.getElementById('cur-date-disp').textContent = load('verDate');
+  document.getElementById('cur-type-disp').textContent = load('verType');
+  document.getElementById('dash-ver').textContent = 'v' + ver;
+  document.getElementById('dash-news-cnt').textContent = news.length;
+
+  // Load inputs
+  document.getElementById('inp-dl-win').value   = load('dlWin');
+  document.getElementById('inp-dl-mac').value   = load('dlMac');
+  document.getElementById('inp-dl-linux').value = load('dlLinux');
+  document.getElementById('cfg-slogan').value   = load('slogan') || DEFAULTS.slogan;
+  document.getElementById('cfg-online').value   = load('online') || '47823';
+  document.getElementById('cfg-downloads').value= load('downloads') || '215000';
+
+  // Links inputs
+  document.getElementById('lnk-discord').value = links.discord || 'https://discord.gg/kabanchik';
+  document.getElementById('lnk-tg').value      = links.tg || 'https://t.me/kabanchiklauncher';
+  document.getElementById('lnk-gh').value       = links.gh || 'https://github.com/kabanchiklauncher';
+  document.getElementById('lnk-yt').value       = links.yt || '';
+  document.getElementById('lnk-vk').value       = links.vk || '';
+  document.getElementById('lnk-email').value    = links.email || 'support@kabanchik.ru';
+
+  // Dash log
+  const actLog = loadJSON('actionLog');
+  const logEl = document.getElementById('dash-log');
+  logEl.innerHTML = actLog.length
+    ? actLog.slice(-6).reverse().map(a => `<div class="alog-item"><span style="color:var(--pink)">${a.date}</span>${esc(a.text)}</div>`).join('')
+    : '<div style="font-size:12px;color:var(--txm);padding:8px 0">Действий пока нет</div>';
+
+  renderAdminVersionList(vers);
+  renderAdminNewsList(news);
+}
+
+function renderAdminVersionList(vers) {
+  const el = document.getElementById('admin-ver-list');
+  if (!vers.length) { el.innerHTML = '<div style="color:var(--txm);font-size:12px;padding:8px 0">История пуста</div>'; return; }
+  el.innerHTML = [...vers].reverse().map((v, i) => {
+    const tc = v.type === 'Stable' ? 'stable' : v.type === 'Hotfix' ? 'hotfix' : 'beta';
+    return `<div class="aver-row"><span class="aver-tag ${tc}">${v.type}</span><strong>v${esc(v.ver)}</strong><span style="color:var(--txm);font-size:12px">${esc(v.date)}</span><span style="color:var(--txm);font-size:12px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(v.desc)}</span></div>`;
+  }).join('');
+}
+
+function renderAdminNewsList(news) {
+  const el  = document.getElementById('admin-news-list');
+  const emp = document.getElementById('news-empty');
+  const cnt = document.getElementById('news-list-cnt');
+  cnt.textContent = news.length ? `(${news.length})` : '';
+  if (!news.length) { el.innerHTML = ''; emp.style.display = 'block'; return; }
+  emp.style.display = 'none';
+  el.innerHTML = [...news].reverse().map(n => `
+    <div class="anews-row">
+      <div class="anews-tag">${n.cat}</div>
+      <div class="anews-title">${esc(n.title)}</div>
+      <div class="anews-date">${n.date || 'Сегодня'} · ${esc(n.author || '')}</div>
+      <div style="display:flex;gap:6px;margin-top:8px">
+        <button class="abtn-sm danger" onclick="deleteNews(${n.id})">🗑 Удалить</button>
+      </div>
+    </div>`).join('');
+}
+
+// ══════════════════════════════════════════════════
+// ADMIN ACTIONS — сохраняют в localStorage + обновляют сайт
+// ══════════════════════════════════════════════════
+function addLog(text) {
+  const log = loadJSON('actionLog');
+  log.push({ date: new Date().toLocaleDateString('ru', { day:'2-digit', month:'2-digit', year:'2-digit', hour:'2-digit', minute:'2-digit' }), text });
+  store('actionLog', JSON.stringify(log.slice(-20)));
+}
+
+function publishVersion() {
+  const ver   = document.getElementById('inp-ver').value.trim();
+  const type  = document.getElementById('inp-ver-type').value;
+  const date  = document.getElementById('inp-ver-date').value
+    ? new Date(document.getElementById('inp-ver-date').value).toLocaleDateString('ru', { day:'2-digit', month:'2-digit', year:'numeric' })
+    : new Date().toLocaleDateString('ru', { day:'2-digit', month:'2-digit', year:'numeric' });
+  const desc   = document.getElementById('inp-ver-desc').value.trim();
+  const slogan = document.getElementById('inp-ver-slogan').value.trim();
+  const dlWin  = document.getElementById('inp-dl-win').value.trim();
+  const dlMac  = document.getElementById('inp-dl-mac').value.trim();
+  const dlLinux= document.getElementById('inp-dl-linux').value.trim();
+
+  if (!ver) { adminNotify('❌ Введи номер версии!', 'err'); return; }
+
+  store('version',   ver);
+  store('verType',   type);
+  store('verDate',   date);
+  store('verSlogan', slogan || desc.split('\n')[0] || '');
+  store('verDesc',   desc);
+  if (dlWin)   store('dlWin',   dlWin);
+  if (dlMac)   store('dlMac',   dlMac);
+  if (dlLinux) store('dlLinux', dlLinux);
+
+  // Добавляем в историю
+  const vers = loadJSON('versions');
+  vers.push({ ver, type, date, desc });
+  store('versions', JSON.stringify(vers));
+  addLog(`Опубликована версия v${ver} (${type})`);
+
+  // Сброс формы
+  document.getElementById('inp-ver').value       = '';
+  document.getElementById('inp-ver-desc').value  = '';
+  document.getElementById('inp-ver-slogan').value= '';
+
+  // Обновить отображение
+  document.getElementById('cur-ver-disp').textContent  = 'v' + ver;
+  document.getElementById('cur-date-disp').textContent = date;
+  document.getElementById('cur-type-disp').textContent = type;
+  document.getElementById('dash-ver').textContent = 'v' + ver;
+  renderAdminVersionList(vers);
+
+  renderPublicSite();
+  adminNotify(`🚀 Версия v${ver} опубликована на сайте!`, 'ok');
+}
+
+function publishNews() {
+  const title  = document.getElementById('news-title').value.trim();
+  const cat    = document.getElementById('news-cat').value;
+  const icon   = document.getElementById('news-icon').value.trim() || '📰';
+  const text   = document.getElementById('news-text').value.trim();
+  const author = document.getElementById('news-author').value.trim() || 'Команда разработки';
+  if (!title) { adminNotify('❌ Введи заголовок!', 'err'); return; }
+  if (!text)  { adminNotify('❌ Введи текст новости!', 'err'); return; }
+
+  const news = loadJSON('news');
+  const id   = Date.now();
+  const date = new Date().toLocaleDateString('ru', { day:'2-digit', month:'2-digit', year:'numeric' });
+  news.push({ id, title, cat, icon, text, author, date });
+  store('news', JSON.stringify(news));
+  addLog(`Опубликована новость: «${title}»`);
+
+  document.getElementById('news-title').value = '';
+  document.getElementById('news-text').value  = '';
+
+  document.getElementById('dash-news-cnt').textContent = news.length;
+  renderAdminNewsList(news);
+  renderPublicSite();
+  adminNotify('📰 Новость опубликована на сайте!', 'ok');
+}
+
+function deleteNews(id) {
+  if (!confirm('Удалить эту новость?')) return;
+  const news = loadJSON('news').filter(n => n.id !== id);
+  store('news', JSON.stringify(news));
+  addLog('Удалена новость');
+  document.getElementById('dash-news-cnt').textContent = news.length;
+  renderAdminNewsList(news);
+  renderPublicSite();
+  adminNotify('🗑 Новость удалена', 'ok');
+}
+
+function previewNews() {
+  const title = document.getElementById('news-title').value.trim();
+  const cat   = document.getElementById('news-cat').value;
+  const text  = document.getElementById('news-text').value.trim();
+  if (!title && !text) { adminNotify('Заполни хотя бы заголовок', 'err'); return; }
+  document.getElementById('pv-tag').textContent   = cat;
+  document.getElementById('pv-title').textContent = title;
+  document.getElementById('pv-text').textContent  = text;
+  const w = document.getElementById('news-preview-wrap');
+  w.style.display = 'block';
+  w.scrollIntoView({ behavior: 'smooth' });
+}
+
+function saveLinks() {
+  const links = {
+    discord: document.getElementById('lnk-discord').value.trim(),
+    tg:      document.getElementById('lnk-tg').value.trim(),
+    gh:      document.getElementById('lnk-gh').value.trim(),
+    yt:      document.getElementById('lnk-yt').value.trim(),
+    vk:      document.getElementById('lnk-vk').value.trim(),
+    email:   document.getElementById('lnk-email').value.trim(),
+  };
+  store('links', JSON.stringify(links));
+  addLog('Обновлены ссылки сообщества');
+  renderPublicSite();
+  adminNotify('🔗 Ссылки сохранены и применены на сайте!', 'ok');
+}
+
+function saveSettings() {
+  store('slogan',    document.getElementById('cfg-slogan').value.trim());
+  store('online',    document.getElementById('cfg-online').value.trim());
+  store('downloads', document.getElementById('cfg-downloads').value.trim());
+  addLog('Обновлены настройки сайта');
+  renderPublicSite();
+  adminNotify('✅ Настройки применены на сайте!', 'ok');
+}
+
+function changePassword() {
+  const p1 = document.getElementById('new-pass1').value;
+  const p2 = document.getElementById('new-pass2').value;
+  if (!p1) { adminNotify('❌ Введи новый пароль', 'err'); return; }
+  if (p1 !== p2) { adminNotify('❌ Пароли не совпадают', 'err'); return; }
+  store('adminPass', p1);
+  document.getElementById('new-pass1').value = '';
+  document.getElementById('new-pass2').value = '';
+  adminNotify('🔐 Пароль изменён!', 'ok');
+}
+
+function reloadPublicSite() {
+  renderPublicSite();
+  adminNotify('🔄 Сайт обновлён!', 'ok');
+}
+
+// ══════════════════════════════════════════════════
+// UI helpers
+// ══════════════════════════════════════════════════
+function adminNotify(msg, type = 'ok') {
+  const el = document.getElementById('admin-notif');
+  el.textContent = msg;
+  el.style.display = 'block';
+  el.style.borderColor = type === 'ok' ? 'rgba(74,222,128,.3)' : 'rgba(248,113,113,.3)';
+  el.style.color = type === 'ok' ? '#4ade80' : '#f87171';
+  clearTimeout(el._t);
+  el._t = setTimeout(() => { el.style.display = 'none'; }, 3000);
+}
+
+function switchTab(name) {
+  ['dashboard','version','news','links','settings'].forEach((t, i) => {
+    document.getElementById('tab-' + t).style.display = t === name ? 'block' : 'none';
+    document.querySelectorAll('.atab')[i].classList.toggle('active', t === name);
+    document.querySelectorAll('.aside-item')[i]?.classList.toggle('active', t === name);
+  });
+}
+
+function toggleFaq(el) {
+  const ans = el.parentElement.querySelector('.faq-a');
+  const open = el.classList.contains('open');
+  document.querySelectorAll('.faq-q.open').forEach(q => { q.classList.remove('open'); q.parentElement.querySelector('.faq-a').classList.remove('open'); });
+  if (!open) { el.classList.add('open'); ans.classList.add('open'); }
+}
+
+// Download modal
+const osIcons = { windows:'🪟', mac:'🍎', linux:'🐧' };
+const osDesc  = {
+  windows: 'Kabanchik Launcher для Windows начнёт загружаться. Запусти .exe и следуй инструкциям.',
+  mac:     'Kabanchik Launcher для macOS. Открой .dmg и перетащи в Applications.',
+  linux:   'Kabanchik Launcher для Linux. Сделай AppImage исполняемым: chmod +x *.AppImage'
+};
+function startDownload(e, os) {
+  e.preventDefault();
+  const url = { windows: load('dlWin'), mac: load('dlMac'), linux: load('dlLinux') }[os];
+  if (url) { window.open(url, '_blank'); return; }
+  document.getElementById('dl-os-icon').textContent = osIcons[os];
+  document.getElementById('dl-desc').textContent     = osDesc[os];
+  const modal = document.getElementById('dl-modal');
+  modal.style.display = 'flex';
+  const bar = document.getElementById('dl-progress');
+  const pct = document.getElementById('dl-pct');
+  let p = 0; bar.style.width = '0%';
+  const t = setInterval(() => {
+    p = Math.min(100, p + (p < 40 ? 3 : p < 80 ? 1.5 : 0.5) * (0.5 + Math.random()));
+    bar.style.width = p + '%'; pct.textContent = Math.round(p) + '%';
+    if (p >= 100) { clearInterval(t); pct.textContent = '✅ Готово!'; setTimeout(() => modal.style.display = 'none', 1800); }
+  }, 80);
+}
+document.getElementById('dl-modal').addEventListener('click', e => { if (e.target === e.currentTarget) e.currentTarget.style.display = 'none'; });
+document.getElementById('login-modal').addEventListener('click', e => { if (e.target === e.currentTarget) closeLogin(); });
+
+// Cursor
+const cur = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; cur.style.left=mx+'px'; cur.style.top=my+'px'; });
+(function rAF(){ rx+=(mx-rx)*.12; ry+=(my-ry)*.12; ring.style.left=rx+'px'; ring.style.top=ry+'px'; requestAnimationFrame(rAF); })();
+document.querySelectorAll('a,button,.faq-q,.feat-card,.comm-card,.version-card,.news-card').forEach(el => {
+  el.addEventListener('mouseenter', () => { cur.style.width='18px'; cur.style.height='18px'; ring.style.width='52px'; ring.style.height='52px'; });
+  el.addEventListener('mouseleave', () => { cur.style.width='12px'; cur.style.height='12px'; ring.style.width='36px'; ring.style.height='36px'; });
+});
+
+// Scroll reveal
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => { if (e.isIntersecting) { setTimeout(() => e.target.classList.add('visible'), i*80); revealObs.unobserve(e.target); } });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+// Counter animation
+function animCount(el, target) {
+  let s = 0; const inc = target / 110;
+  const t = setInterval(() => {
+    s = Math.min(target, s + inc);
+    el.textContent = Math.round(s).toLocaleString('ru');
+    if (s >= target) clearInterval(t);
+  }, 16);
+}
+const cntObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { animCount(e.target, +(e.target.dataset.count||0)); cntObs.unobserve(e.target); } });
+}, { threshold: 0.3 });
+document.querySelectorAll('[data-count]').forEach(el => cntObs.observe(el));
+
+// ══════════════════════════════════════════════════
+// ИНИЦИАЛИЗАЦИЯ
+// ══════════════════════════════════════════════════
+renderPublicSite();
+</script>
+</body>
+</html>
